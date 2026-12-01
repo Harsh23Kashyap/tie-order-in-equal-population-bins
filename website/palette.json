@@ -1,0 +1,293 @@
+{
+ "pairs": [
+  {
+   "name": "light text on bg",
+   "fg": "#141a26",
+   "bg": "#f4f6f9",
+   "kind": "text"
+  },
+  {
+   "name": "light text on surface",
+   "fg": "#141a26",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light text on raised",
+   "fg": "#141a26",
+   "bg": "#e9edf3",
+   "kind": "text"
+  },
+  {
+   "name": "light text2 on bg",
+   "fg": "#465163",
+   "bg": "#f4f6f9",
+   "kind": "text"
+  },
+  {
+   "name": "light text2 on surface",
+   "fg": "#465163",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light text2 on raised",
+   "fg": "#465163",
+   "bg": "#e9edf3",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on bg",
+   "fg": "#5c6679",
+   "bg": "#f4f6f9",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on surface",
+   "fg": "#5c6679",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on raised",
+   "fg": "#5c6679",
+   "bg": "#e9edf3",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on bg",
+   "fg": "#b3261e",
+   "bg": "#f4f6f9",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on surface",
+   "fg": "#b3261e",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on raised",
+   "fg": "#b3261e",
+   "bg": "#e9edf3",
+   "kind": "text"
+  },
+  {
+   "name": "light text on accent button",
+   "fg": "#ffffff",
+   "bg": "#b3261e",
+   "kind": "text"
+  },
+  {
+   "name": "light border line or cell on bg",
+   "fg": "#7c8697",
+   "bg": "#f4f6f9",
+   "kind": "ui"
+  },
+  {
+   "name": "light border line or cell on surface",
+   "fg": "#7c8697",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light kept line or cell on bg",
+   "fg": "#2b3445",
+   "bg": "#f4f6f9",
+   "kind": "ui"
+  },
+  {
+   "name": "light kept line or cell on surface",
+   "fg": "#2b3445",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light accent line or cell on bg",
+   "fg": "#b3261e",
+   "bg": "#f4f6f9",
+   "kind": "ui"
+  },
+  {
+   "name": "light accent line or cell on surface",
+   "fg": "#b3261e",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light blue line or cell on bg",
+   "fg": "#2a5aa0",
+   "bg": "#f4f6f9",
+   "kind": "ui"
+  },
+  {
+   "name": "light blue line or cell on surface",
+   "fg": "#2a5aa0",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light text line or cell on bg",
+   "fg": "#141a26",
+   "bg": "#f4f6f9",
+   "kind": "ui"
+  },
+  {
+   "name": "light text line or cell on surface",
+   "fg": "#141a26",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring (text color) on raised",
+   "fg": "#141a26",
+   "bg": "#e9edf3",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on bg",
+   "fg": "#eceff5",
+   "bg": "#0d1017",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on surface",
+   "fg": "#eceff5",
+   "bg": "#151922",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on raised",
+   "fg": "#eceff5",
+   "bg": "#1e2331",
+   "kind": "text"
+  },
+  {
+   "name": "dark text2 on bg",
+   "fg": "#aab1c0",
+   "bg": "#0d1017",
+   "kind": "text"
+  },
+  {
+   "name": "dark text2 on surface",
+   "fg": "#aab1c0",
+   "bg": "#151922",
+   "kind": "text"
+  },
+  {
+   "name": "dark text2 on raised",
+   "fg": "#aab1c0",
+   "bg": "#1e2331",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on bg",
+   "fg": "#8c95a7",
+   "bg": "#0d1017",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on surface",
+   "fg": "#8c95a7",
+   "bg": "#151922",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on raised",
+   "fg": "#8c95a7",
+   "bg": "#1e2331",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on bg",
+   "fg": "#ff8b7b",
+   "bg": "#0d1017",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on surface",
+   "fg": "#ff8b7b",
+   "bg": "#151922",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on raised",
+   "fg": "#ff8b7b",
+   "bg": "#1e2331",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on accent button",
+   "fg": "#0d1017",
+   "bg": "#ff8b7b",
+   "kind": "text"
+  },
+  {
+   "name": "dark border line or cell on bg",
+   "fg": "#6f7a8e",
+   "bg": "#0d1017",
+   "kind": "ui"
+  },
+  {
+   "name": "dark border line or cell on surface",
+   "fg": "#6f7a8e",
+   "bg": "#151922",
+   "kind": "ui"
+  },
+  {
+   "name": "dark kept line or cell on bg",
+   "fg": "#c4ccd9",
+   "bg": "#0d1017",
+   "kind": "ui"
+  },
+  {
+   "name": "dark kept line or cell on surface",
+   "fg": "#c4ccd9",
+   "bg": "#151922",
+   "kind": "ui"
+  },
+  {
+   "name": "dark accent line or cell on bg",
+   "fg": "#ff8b7b",
+   "bg": "#0d1017",
+   "kind": "ui"
+  },
+  {
+   "name": "dark accent line or cell on surface",
+   "fg": "#ff8b7b",
+   "bg": "#151922",
+   "kind": "ui"
+  },
+  {
+   "name": "dark blue line or cell on bg",
+   "fg": "#8fb4ff",
+   "bg": "#0d1017",
+   "kind": "ui"
+  },
+  {
+   "name": "dark blue line or cell on surface",
+   "fg": "#8fb4ff",
+   "bg": "#151922",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text line or cell on bg",
+   "fg": "#eceff5",
+   "bg": "#0d1017",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text line or cell on surface",
+   "fg": "#eceff5",
+   "bg": "#151922",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring (text color) on raised",
+   "fg": "#eceff5",
+   "bg": "#1e2331",
+   "kind": "ui"
+  }
+ ],
+ "note": "Every declared text and line pair, light and dark. Hairlines that carry no meaning (text at 10% opacity) are decorative and not listed."
+}

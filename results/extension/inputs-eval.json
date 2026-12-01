@@ -1,0 +1,29 @@
+{
+ "2019-04": {
+  "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2019-04.parquet",
+  "path": "../../cache/tlc/yellow_tripdata_2019-04.parquet",
+  "bytes": 110139137,
+  "sha256": "0903fb6c20ef49f1bc1238ac5e7ea00d963477b14cf62f2440c090ac920d8013",
+  "last_modified": "Thu, 30 Jun 2022 03:16:20 GMT",
+  "downloaded_now": true,
+  "role": "evaluation cohort"
+ },
+ "2019-07": {
+  "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2019-07.parquet",
+  "path": "../../cache/tlc/yellow_tripdata_2019-07.parquet",
+  "bytes": 93877343,
+  "sha256": "f4136f0df68a90415ca42c48956db12d82b957f0a941145c2bf7346053a564e4",
+  "last_modified": "Thu, 30 Jun 2022 03:16:20 GMT",
+  "downloaded_now": true,
+  "role": "evaluation cohort"
+ },
+ "2019-10": {
+  "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2019-10.parquet",
+  "path": "../../cache/tlc/yellow_tripdata_2019-10.parquet",
+  "bytes": 106293373,
+  "sha256": "7a29ec212d73381398ef94d1ad3ba3963d157e57d2373dad0345981223c248fd",
+  "last_modified": "Thu, 30 Jun 2022 03:16:20 GMT",
+  "downloaded_now": true,
+  "role": "evaluation cohort"
+ }
+}

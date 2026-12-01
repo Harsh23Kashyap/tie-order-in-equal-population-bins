@@ -1,0 +1,223 @@
+{
+ "paper": {
+  "title": "A Data Aggregation Visualization System supported by Processing-in-Memory",
+  "version": "arXiv 2503.08463v1 (the only version listed on 30 Nov 2026)",
+  "url": "https://arxiv.org/abs/2503.08463",
+  "pdf_sha256": "be68713947f49faf9fb980585f6dcd96849945f6e647e26df30fe940bdcb0f40",
+  "source_bundle": {
+   "url": "https://arxiv.org/e-print/2503.08463v1",
+   "path": "private/arxiv-source/2503.08463v1.eprint",
+   "sha256": "6a19a63250f2b11cd53463ac33f8fe21859fe0c5b2a0131849e6beac685d5a80"
+  },
+  "license": "CC BY 4.0 (arXiv listing)"
+ },
+ "pages_total": 13,
+ "pages_read": 13,
+ "pages_method": "Every page rendered at 80 dpi (private/pages/p-01.png to p-13.png) and viewed as an image; the LaTeX source main.tex read line 1 to 1048, which carries the same text, pseudocode, algorithms and captions.",
+ "figures_total": 11,
+ "figures_inspected": [
+  {
+   "figure": "1",
+   "content": "process of slicing a 3D aggregate on z into 2D images",
+   "how": "page 7 image"
+  },
+  {
+   "figure": "2",
+   "content": "taxi execution time, 8/16/24/32 columns, int/float/double, DPU sync, DPU async, CPU",
+   "how": "page 9 image"
+  },
+  {
+   "figure": "3",
+   "content": "flight execution time, 8/16/24 columns",
+   "how": "page 9 image"
+  },
+  {
+   "figure": "4",
+   "content": "execution time for 32, 64, 128 bins and 128 bins on PIM, 24 columns",
+   "how": "page 9 image"
+  },
+  {
+   "figure": "5",
+   "content": "execution time with 512, 1024, 2048 DPUs, 16 and 24 columns",
+   "how": "page 10 image"
+  },
+  {
+   "figure": "6",
+   "content": "CPU time with 1 or 2 aggregate partitions, 16 and 24 columns",
+   "how": "page 10 image"
+  },
+  {
+   "figure": "7",
+   "content": "tip vs trip distance: (a) DIVAN 128 bins with tooltip, (b) equidistance, (c) (tip, pickup time) 128 bins, (d) same at 32 bins",
+   "how": "page 11 image; panel (a) also from the source PNG tip-trip-norm-interactive.png at 700 px"
+  },
+  {
+   "figure": "8",
+   "content": "flight arrival delay vs (year, arrival time): (a) DIVAN, (b) equidistance",
+   "how": "page 11 image"
+  },
+  {
+   "figure": "9",
+   "content": "pickup location (borough, latitude) vs trip distance, 4 pickup-time partitions, DIVAN binning",
+   "how": "page 12 image"
+  },
+  {
+   "figure": "10",
+   "content": "same as Figure 9 with one bin per zone and equal-width distance bins",
+   "how": "page 12 image"
+  },
+  {
+   "figure": "11",
+   "content": "one image from each of the top 30 groups and the best image of the bottom 10 groups",
+   "how": "page 12 image and the source PNG ordering2.png at 900 px; the bottom row includes a thin red diagonal on blue"
+  }
+ ],
+ "code": {
+  "repo": "none released",
+  "commit": "",
+  "license": "",
+  "search": "No repository link in the PDF or the LaTeX source. GitHub repository searches on 30 Nov 2026 ('DIVAN visualization' over name, description and readme: 151 unrelated hits, top 10 checked; '\"processing-in-memory\" aggregation visualization': 0 hits). The earlier stage found none either. The study is an R2 reimplementation from the pseudocode in Sections 3.2 and 4.3 and the rules in Sections 5 and 6.",
+  "files_read": [
+   {
+    "path": "private/arxiv-source/src/main.tex",
+    "lines": 1048,
+    "sha256": "cae135ee3d7cb8f284e277bb89d4a7af86c741f80d50d959744dddd0f50c2791",
+    "note": "author source of the paper, read through EOF, including the commented-out \\eat{} passages"
+   },
+   {
+    "path": "private/reading/data_dictionary_trip_records_yellow.txt",
+    "lines": 59,
+    "note": "TLC yellow data dictionary, March 18, 2025, read in full"
+   },
+   {
+    "path": "private/reading/trip_record_user_guide.txt",
+    "lines": 140,
+    "note": "TLC user guide, first 140 of 314 extracted lines (downloading, NYC Open Data, yellow taxi); the green, FHV and HVFHS sections were not read"
+   },
+   {
+    "path": "private/reading/nycgov-terms-of-use.txt",
+    "lines": 1,
+    "note": "nyc.gov terms of use, sections I to IV read (one line of extracted text)"
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "private/arxiv-source/src/acmart.cls",
+   "reason": "ACM class file from the template; formatting only"
+  },
+  {
+   "path": "private/arxiv-source/src/main.bbl",
+   "reason": "generated bibliography; the same 33 references were read on PDF page 13"
+  },
+  {
+   "path": "private/arxiv-source/src/references.bib",
+   "reason": "bibliography database; the cited entries appear on PDF page 13"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/arr_time-arr-delay-ed.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/arr_time-arr-delay.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/ordering.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/pu-trip-time0-ed.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/pu-trip-time0.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/pu-trip-time1-ed.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/pu-trip-time1.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/pu-trip-time2-ed.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/pu-trip-time2.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/pu-trip-time3-ed.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/pu-trip-time3.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/tip+pickup_time-trip-norm.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/tip-trip-128-bin.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/tip-trip-32-bin.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/tip_trip_2048_bin.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/tip_trip_norm.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/year+arr_arrdelay-ed.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/year+arr_arrdelay.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  },
+  {
+   "path": "private/arxiv-source/src/figures/year+arr_arrdelay_ed.png",
+   "reason": "in the source bundle but not included by main.tex, so not part of the paper"
+  }
+ ],
+ "limit_quote": {
+  "section": "3.2.2, page 3",
+  "text": "Note that this approach is not effective for datasets that are very small subsets of the preprocessed dataset, in which case we can get heavily skewed histograms that skew the number of tuples in each resulting bin. Using 128 bins for binning and using histograms with 2^20 bins, we encounter skew when using subsets of the dataset are smaller than 1 / 2^13th of the preprocessed dataset. However, this is not a big issue as even for large datasets with a 100M rows, 1 / 2^13 is only 12k rows, at which point one can quickly sort the rows directly."
+ },
+ "data_docs": {
+  "dictionary": {
+   "url": "https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf",
+   "sha256": "b9e9f0ecfa6bd9cc847283379173fd764fe1ab76d2fa143329f541cb1f479993"
+  },
+  "user_guide": {
+   "url": "https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf",
+   "sha256": "ef1c8a67c5b1398f0a9abf370793c8bd7e3dee80089ff8e6ce85b8a2ce319164"
+  },
+  "terms": "https://www.nyc.gov/main/terms-of-use"
+ },
+ "open_questions": [
+  "Tie order: the argsort used in preprocessing (Section 3.2.1) and the sort in Section 3.1 do not state how rows with equal values are ordered, yet a frequent value is split across several bins by that order.",
+  "Pseudocode constant: HISTO_SIZE = 1024576 is commented as 2^20, which is 1048576; taken literally, indexes from 1024576 to 1048575 fall outside the array.",
+  "Pseudocode rounding: tuples_per_bin = ceil(num_tuples / bins) leaves trailing bins empty for small subsets; 1,000 rows with 128 bins fill bins 0 to 124 only (arithmetic, not run).",
+  "Pseudocode range: shift = idx_bits - 20 is negative for datasets under 2^20 rows.",
+  "Algorithm 3 loops i over 0..N, which would create N + 1 groups; N - 1 looks intended.",
+  "The 1/2^13 limit is stated in rows; the histogram gives each of 128 bins 2^13 buckets of the full rank space, so a subset that is spread across that space may bin well below the limit while one packed into a narrow rank range may skew above it. The paper reports no measurement of either case.",
+  "Which taxi months, which 28 columns, how the latitude and longitude secondary columns were built, and which 16 dimensions were used in Section 7.8 are not stated.",
+  "How the 4 z partitions per dimension in Section 7.8 are cut (32 of 128 bins each is assumed), and whether groups (x, y) and (y, x) are merged.",
+  "The data dictionary says tip_amount holds credit card tips only and cash tips are not included, so the $0 block in Figure 7(a) mixes cash trips with card trips that left no tip.",
+  "The pixel rule's expectation S = total / B^2 matches independence only when both marginals are uniform; it does not for z slices, for approximate bins, or for sum aggregates such as fare amount.",
+  "The abstract says the 4,960 aggregates take about a minute; Section 7.3 says about 73 seconds on PIM.",
+  "Licensing of the TLC trip files: the trip data page states no license; the nyc.gov terms reserve rights in site materials; the TLC user guide calls NYC Open Data a platform where agencies share data for free. Only derived aggregates should be published."
+ ]
+}

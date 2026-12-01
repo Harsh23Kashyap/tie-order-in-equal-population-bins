@@ -1,0 +1,144 @@
+{
+ "input": {
+  "sha256": "3ad95f39714bfc9864219e69e577f119925c6ba32d384ac68d40bdad1dc7726d",
+  "bytes": 110439634,
+  "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2019-01.parquet"
+ },
+ "load": {
+  "rows_in_file": 7696617,
+  "rows_kept": 7667945,
+  "nulls_by_column": {
+   "tpep_pickup_datetime": 0,
+   "tpep_dropoff_datetime": 0,
+   "passenger_count": 28672,
+   "trip_distance": 0,
+   "RatecodeID": 28672,
+   "store_and_fwd_flag": 28672,
+   "PULocationID": 0,
+   "DOLocationID": 0,
+   "payment_type": 0,
+   "fare_amount": 0,
+   "extra": 0,
+   "mta_tax": 0,
+   "tip_amount": 0,
+   "tolls_amount": 0,
+   "improvement_surcharge": 0,
+   "total_amount": 0
+  },
+  "types": {
+   "tpep_pickup_datetime": "timestamp[us]",
+   "tpep_dropoff_datetime": "timestamp[us]",
+   "passenger_count": "double",
+   "trip_distance": "double",
+   "RatecodeID": "double",
+   "store_and_fwd_flag": "string",
+   "PULocationID": "int64",
+   "DOLocationID": "int64",
+   "payment_type": "int64",
+   "fare_amount": "double",
+   "extra": "double",
+   "mta_tax": "double",
+   "tip_amount": "double",
+   "tolls_amount": "double",
+   "improvement_surcharge": "double",
+   "total_amount": "double"
+  }
+ },
+ "value_shares": {
+  "tpep_pickup_datetime": {
+   "distinct": 2245982,
+   "top_value": 1547219727000000,
+   "top_share": 6.129412769653408e-06
+  },
+  "tpep_dropoff_datetime": {
+   "distinct": 2250258,
+   "top_value": 1547942400000000,
+   "top_share": 8.998499598001811e-06
+  },
+  "passenger_count": {
+   "distinct": 10,
+   "top_value": 1.0,
+   "top_share": 0.711600696144795
+  },
+  "trip_distance": {
+   "distinct": 4390,
+   "top_value": 0.8,
+   "top_share": 0.022097054686751143
+  },
+  "RatecodeID": {
+   "distinct": 7,
+   "top_value": 1.0,
+   "top_share": 0.9690064287106911
+  },
+  "store_and_fwd_flag": {
+   "distinct": 2,
+   "top_value": 0,
+   "top_share": 0.9950899491323947
+  },
+  "PULocationID": {
+   "distinct": 263,
+   "top_value": 237,
+   "top_share": 0.043359987584678815
+  },
+  "DOLocationID": {
+   "distinct": 261,
+   "top_value": 236,
+   "top_share": 0.04359942592180825
+  },
+  "payment_type": {
+   "distinct": 4,
+   "top_value": 1,
+   "top_share": 0.7154802231888726
+  },
+  "fare_amount": {
+   "distinct": 6278,
+   "top_value": 6.0,
+   "top_share": 0.05492240750292288
+  },
+  "extra": {
+   "distinct": 37,
+   "top_value": 0.0,
+   "top_share": 0.5477227601397767
+  },
+  "mta_tax": {
+   "distinct": 12,
+   "top_value": 0.5,
+   "top_share": 0.9945353024832598
+  },
+  "tip_amount": {
+   "distinct": 3362,
+   "top_value": 0.0,
+   "top_share": 0.3143241116100859
+  },
+  "tolls_amount": {
+   "distinct": 892,
+   "top_value": 0.0,
+   "top_share": 0.9487951465483907
+  },
+  "improvement_surcharge": {
+   "distinct": 4,
+   "top_value": 0.3,
+   "top_share": 0.9987245604917615
+  },
+  "total_amount": {
+   "distinct": 12191,
+   "top_value": 7.3,
+   "top_share": 0.022231640941608215
+  }
+ },
+ "heavy_tie_dimensions": [
+  "passenger_count",
+  "RatecodeID",
+  "store_and_fwd_flag",
+  "payment_type",
+  "extra",
+  "mta_tax",
+  "tolls_amount",
+  "improvement_surcharge"
+ ],
+ "file_order_vs_pickup": {
+  "spearman_row_index_vs_pickup": 0.9999695595049524,
+  "share_of_adjacent_rows_in_pickup_order": 0.6162615428594679,
+  "pickups_outside_january_2019": 537
+ }
+}

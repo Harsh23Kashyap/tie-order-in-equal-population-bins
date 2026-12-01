@@ -1,0 +1,65 @@
+{
+ "method": "exact arithmetic from value counts and the row count; no row sort",
+ "input": {
+  "sha256": "3ad95f39714bfc9864219e69e577f119925c6ba32d384ac68d40bdad1dc7726d",
+  "rows_kept": 7667945
+ },
+ "tuples_per_bin": 59906,
+ "shift": 3,
+ "negative_tip_rows": 105,
+ "B1": {
+  "zero_tip": {
+   "share": 0.3143241116100859,
+   "majority_bins": 40,
+   "full_bins": 39
+  },
+  "expected_bins": 40,
+  "mechanism_ok": true,
+  "data_ok": true
+ },
+ "B2": {
+  "values": {
+   "0": {
+    "share": 0.3143241116100859,
+    "majority_bins": 40,
+    "full_bins": 39
+   },
+   "1": {
+    "share": 0.05754775236389932,
+    "majority_bins": 8,
+    "full_bins": 6
+   },
+   "2": {
+    "share": 0.027455987229955355,
+    "majority_bins": 4,
+    "full_bins": 2
+   },
+   "3": {
+    "share": 0.008228932262816178,
+    "majority_bins": 1,
+    "full_bins": 0
+   },
+   "4": {
+    "share": 0.0033638738932008513,
+    "majority_bins": 0,
+    "full_bins": 0
+   },
+   "5": {
+    "share": 0.005903537388439797,
+    "majority_bins": 1,
+    "full_bins": 0
+   },
+   "10": {
+    "share": 0.0020114906927475354,
+    "majority_bins": 0,
+    "full_bins": 0
+   }
+  },
+  "ok": true
+ },
+ "B4_any_dimension": {
+  "rows_in_other_bin": 5.007860645844486e-05,
+  "max_population_deviation": 0.00010015691249624411,
+  "ok": true
+ }
+}

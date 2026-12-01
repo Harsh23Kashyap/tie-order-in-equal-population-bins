@@ -1,0 +1,6 @@
+{"step": "loaded", "rows": 7667945, "heavy": ["passenger_count", "RatecodeID", "store_and_fwd_flag", "payment_type", "extra", "mta_tax", "tolls_amount", "improvement_surcharge"], "t": 2.38}
+{"step": "scored", "arm": "seed1", "images": 6720, "t": 33.56}
+{"step": "scored", "arm": "seed2", "images": 6720, "t": 63.319}
+{"step": "scored", "arm": "pickup", "images": 6720, "t": 101.034}
+{"step": "scored", "arm": "null", "images": 6720, "t": 120.416}
+{"step": "done", "t": 120.418}

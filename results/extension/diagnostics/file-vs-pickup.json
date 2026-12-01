@@ -1,0 +1,30 @@
+{
+ "label": "authored diagnostic, outside PROTOCOL.md",
+ "run": "results/extension/run-001",
+ "months": {
+  "2019-04": {
+   "images": 6720,
+   "same_image_order": true,
+   "images_with_different_score": 6676,
+   "group_score_max_abs_diff_file_vs_pickup": 0.0947123538630259,
+   "group_score_max_abs_diff_file_vs_shared_mean": 11.479657063978177,
+   "top30_identical": true
+  },
+  "2019-07": {
+   "images": 6720,
+   "same_image_order": true,
+   "images_with_different_score": 6659,
+   "group_score_max_abs_diff_file_vs_pickup": 0.05711541094819672,
+   "group_score_max_abs_diff_file_vs_shared_mean": 11.422600046340408,
+   "top30_identical": true
+  },
+  "2019-10": {
+   "images": 6720,
+   "same_image_order": true,
+   "images_with_different_score": 6665,
+   "group_score_max_abs_diff_file_vs_pickup": 0.057552612321250196,
+   "group_score_max_abs_diff_file_vs_shared_mean": 11.394855047780798,
+   "top30_identical": true
+  }
+ }
+}

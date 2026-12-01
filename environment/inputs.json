@@ -1,0 +1,10 @@
+{
+ "yellow_2019_01": {
+  "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2019-01.parquet",
+  "path": "../../cache/tlc/yellow_tripdata_2019-01.parquet",
+  "bytes": 110439634,
+  "sha256": "3ad95f39714bfc9864219e69e577f119925c6ba32d384ac68d40bdad1dc7726d",
+  "last_modified": "Thu, 30 Jun 2022 03:16:20 GMT",
+  "role": "development slice"
+ }
+}

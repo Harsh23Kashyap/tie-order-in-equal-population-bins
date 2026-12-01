@@ -1,0 +1,798 @@
+{
+ "label": "authored diagnostic, outside PROTOCOL.md",
+ "run": "results/extension/run-001",
+ "inputs": {
+  "results/extension/run-001/2019-04/month.json": "cee5f6e1b0118fe1abf22ffc8e9b87ff652dbcf1b53cf491bdc34921b97a99cb",
+  "results/extension/run-001/2019-07/month.json": "82dcbc1775a69f8e2ee6d1fcaf4d2fe983100f7d6f345376a796b68f9e4f1d65",
+  "results/extension/run-001/2019-10/month.json": "374908bcf27053ebd3dc5c8421461f4d3868f7b249f16177014299e89fe4c8ec"
+ },
+ "same_groups_moved_in_every_month": true,
+ "months": {
+  "2019-04": {
+   "groups": 120,
+   "heavy_tie_dimensions": [
+    "passenger_count",
+    "RatecodeID",
+    "store_and_fwd_flag",
+    "payment_type",
+    "mta_tax",
+    "tolls_amount",
+    "improvement_surcharge"
+   ],
+   "distinct_top30_sets": {
+    "shared": 1,
+    "independent": 1
+   },
+   "top30_missing": {
+    "file": {
+     "file": 0,
+     "pickup": 0,
+     "numpy_default": 8,
+     "shared1": 12,
+     "seed1": 14,
+     "null": 22
+    },
+    "pickup": {
+     "file": 0,
+     "pickup": 0,
+     "numpy_default": 8,
+     "shared1": 12,
+     "seed1": 14,
+     "null": 22
+    },
+    "numpy_default": {
+     "file": 8,
+     "pickup": 8,
+     "numpy_default": 0,
+     "shared1": 17,
+     "seed1": 21,
+     "null": 22
+    },
+    "shared1": {
+     "file": 12,
+     "pickup": 12,
+     "numpy_default": 17,
+     "shared1": 0,
+     "seed1": 20,
+     "null": 23
+    },
+    "seed1": {
+     "file": 14,
+     "pickup": 14,
+     "numpy_default": 21,
+     "shared1": 20,
+     "seed1": 0,
+     "null": 22
+    },
+    "null": {
+     "file": 22,
+     "pickup": 22,
+     "numpy_default": 22,
+     "shared1": 23,
+     "seed1": 22,
+     "null": 0
+    }
+   },
+   "file_vs_shared1": {
+    "entered": [
+     [
+      "tpep_pickup_datetime",
+      "trip_distance"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "total_amount"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "trip_distance"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "total_amount"
+     ],
+     [
+      "trip_distance",
+      "RatecodeID"
+     ],
+     [
+      "trip_distance",
+      "extra"
+     ],
+     [
+      "trip_distance",
+      "tip_amount"
+     ],
+     [
+      "trip_distance",
+      "tolls_amount"
+     ],
+     [
+      "PULocationID",
+      "fare_amount"
+     ],
+     [
+      "PULocationID",
+      "tip_amount"
+     ],
+     [
+      "DOLocationID",
+      "fare_amount"
+     ],
+     [
+      "payment_type",
+      "total_amount"
+     ]
+    ],
+    "left": [
+     [
+      "tpep_pickup_datetime",
+      "PULocationID"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "DOLocationID"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "fare_amount"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "extra"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "PULocationID"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "DOLocationID"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "fare_amount"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "extra"
+     ],
+     [
+      "RatecodeID",
+      "DOLocationID"
+     ],
+     [
+      "store_and_fwd_flag",
+      "DOLocationID"
+     ],
+     [
+      "DOLocationID",
+      "mta_tax"
+     ],
+     [
+      "DOLocationID",
+      "improvement_surcharge"
+     ]
+    ]
+   },
+   "file_minus_shared_mean": {
+    "largest_drop": {
+     "groups": [
+      "tpep_pickup_datetime",
+      "extra"
+     ],
+     "change": -11.479657063978177
+    },
+    "largest_rise": {
+     "groups": [
+      "tpep_pickup_datetime",
+      "trip_distance"
+     ],
+     "change": 2.6620246483002195
+    }
+   },
+   "examples": {
+    "tpep_pickup_datetime,extra": {
+     "file": {
+      "score": 1.3051355888829717,
+      "rank": 91,
+      "in_top30": false
+     },
+     "pickup": {
+      "score": 1.2667120367408067,
+      "rank": 92,
+      "in_top30": false
+     },
+     "numpy_default": {
+      "score": 2.3561339963951444,
+      "rank": 96,
+      "in_top30": false
+     },
+     "null": {
+      "score": 2.0942712767946654,
+      "rank": 66,
+      "in_top30": false
+     },
+     "shared": {
+      "arms": 19,
+      "score_mean": 12.78479265286115,
+      "score_min": 12.781487257089898,
+      "score_max": 12.787348335920436,
+      "rank_min": 8,
+      "rank_max": 8
+     },
+     "independent": {
+      "arms": 19,
+      "score_mean": 17.05139277747906,
+      "score_min": 17.04722537390668,
+      "score_max": 17.053948334349577,
+      "rank_min": 2,
+      "rank_max": 2
+     }
+    },
+    "tpep_pickup_datetime,trip_distance": {
+     "file": {
+      "score": 13.04455395398153,
+      "rank": 9,
+      "in_top30": true
+     },
+     "pickup": {
+      "score": 13.044992595953579,
+      "rank": 9,
+      "in_top30": true
+     },
+     "numpy_default": {
+      "score": 13.379343949388634,
+      "rank": 8,
+      "in_top30": true
+     },
+     "null": {
+      "score": 2.0895346752137116,
+      "rank": 113,
+      "in_top30": false
+     },
+     "shared": {
+      "arms": 19,
+      "score_mean": 10.382529305681311,
+      "score_min": 10.378509463333275,
+      "score_max": 10.387731508209447,
+      "rank_min": 65,
+      "rank_max": 65
+     },
+     "independent": {
+      "arms": 19,
+      "score_mean": 8.280168405997763,
+      "score_min": 8.27665698273208,
+      "score_max": 8.281797276511798,
+      "rank_min": 20,
+      "rank_max": 21
+     }
+    }
+   }
+  },
+  "2019-07": {
+   "groups": 120,
+   "heavy_tie_dimensions": [
+    "passenger_count",
+    "RatecodeID",
+    "store_and_fwd_flag",
+    "payment_type",
+    "mta_tax",
+    "tolls_amount",
+    "improvement_surcharge"
+   ],
+   "distinct_top30_sets": {
+    "shared": 1,
+    "independent": 1
+   },
+   "top30_missing": {
+    "file": {
+     "file": 0,
+     "pickup": 0,
+     "numpy_default": 9,
+     "shared1": 12,
+     "seed1": 14,
+     "null": 21
+    },
+    "pickup": {
+     "file": 0,
+     "pickup": 0,
+     "numpy_default": 9,
+     "shared1": 12,
+     "seed1": 14,
+     "null": 21
+    },
+    "numpy_default": {
+     "file": 9,
+     "pickup": 9,
+     "numpy_default": 0,
+     "shared1": 15,
+     "seed1": 22,
+     "null": 24
+    },
+    "shared1": {
+     "file": 12,
+     "pickup": 12,
+     "numpy_default": 15,
+     "shared1": 0,
+     "seed1": 20,
+     "null": 22
+    },
+    "seed1": {
+     "file": 14,
+     "pickup": 14,
+     "numpy_default": 22,
+     "shared1": 20,
+     "seed1": 0,
+     "null": 21
+    },
+    "null": {
+     "file": 21,
+     "pickup": 21,
+     "numpy_default": 24,
+     "shared1": 22,
+     "seed1": 21,
+     "null": 0
+    }
+   },
+   "file_vs_shared1": {
+    "entered": [
+     [
+      "tpep_pickup_datetime",
+      "trip_distance"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "total_amount"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "trip_distance"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "total_amount"
+     ],
+     [
+      "trip_distance",
+      "RatecodeID"
+     ],
+     [
+      "trip_distance",
+      "extra"
+     ],
+     [
+      "trip_distance",
+      "tip_amount"
+     ],
+     [
+      "trip_distance",
+      "tolls_amount"
+     ],
+     [
+      "PULocationID",
+      "fare_amount"
+     ],
+     [
+      "PULocationID",
+      "tip_amount"
+     ],
+     [
+      "DOLocationID",
+      "fare_amount"
+     ],
+     [
+      "payment_type",
+      "total_amount"
+     ]
+    ],
+    "left": [
+     [
+      "tpep_pickup_datetime",
+      "PULocationID"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "DOLocationID"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "fare_amount"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "extra"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "PULocationID"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "DOLocationID"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "fare_amount"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "extra"
+     ],
+     [
+      "RatecodeID",
+      "DOLocationID"
+     ],
+     [
+      "store_and_fwd_flag",
+      "DOLocationID"
+     ],
+     [
+      "DOLocationID",
+      "mta_tax"
+     ],
+     [
+      "DOLocationID",
+      "improvement_surcharge"
+     ]
+    ]
+   },
+   "file_minus_shared_mean": {
+    "largest_drop": {
+     "groups": [
+      "tpep_pickup_datetime",
+      "extra"
+     ],
+     "change": -11.422600046340408
+    },
+    "largest_rise": {
+     "groups": [
+      "tpep_pickup_datetime",
+      "trip_distance"
+     ],
+     "change": 2.72227837831114
+    }
+   },
+   "examples": {
+    "tpep_pickup_datetime,extra": {
+     "file": {
+      "score": 1.3062646305567376,
+      "rank": 91,
+      "in_top30": false
+     },
+     "pickup": {
+      "score": 1.253249603953234,
+      "rank": 92,
+      "in_top30": false
+     },
+     "numpy_default": {
+      "score": 2.4104566011726805,
+      "rank": 94,
+      "in_top30": false
+     },
+     "null": {
+      "score": 2.2779250645038918,
+      "rank": 74,
+      "in_top30": false
+     },
+     "shared": {
+      "arms": 19,
+      "score_mean": 12.728864676897146,
+      "score_min": 12.725536153383569,
+      "score_max": 12.73128138359458,
+      "rank_min": 9,
+      "rank_max": 9
+     },
+     "independent": {
+      "arms": 19,
+      "score_mean": 16.78613005262704,
+      "score_min": 16.783281372383737,
+      "score_max": 16.78882630625859,
+      "rank_min": 1,
+      "rank_max": 1
+     }
+    },
+    "tpep_pickup_datetime,trip_distance": {
+     "file": {
+      "score": 13.207821779157515,
+      "rank": 5,
+      "in_top30": true
+     },
+     "pickup": {
+      "score": 13.20712210649677,
+      "rank": 5,
+      "in_top30": true
+     },
+     "numpy_default": {
+      "score": 13.525299818683955,
+      "rank": 4,
+      "in_top30": true
+     },
+     "null": {
+      "score": 2.277763917537082,
+      "rank": 80,
+      "in_top30": false
+     },
+     "shared": {
+      "arms": 19,
+      "score_mean": 10.485543400846375,
+      "score_min": 10.480928553481755,
+      "score_max": 10.492463070668759,
+      "rank_min": 65,
+      "rank_max": 65
+     },
+     "independent": {
+      "arms": 19,
+      "score_mean": 8.381717226486439,
+      "score_min": 8.3789468132661,
+      "score_max": 8.384727483500129,
+      "rank_min": 20,
+      "rank_max": 20
+     }
+    }
+   }
+  },
+  "2019-10": {
+   "groups": 120,
+   "heavy_tie_dimensions": [
+    "passenger_count",
+    "RatecodeID",
+    "store_and_fwd_flag",
+    "payment_type",
+    "mta_tax",
+    "tolls_amount",
+    "improvement_surcharge"
+   ],
+   "distinct_top30_sets": {
+    "shared": 1,
+    "independent": 1
+   },
+   "top30_missing": {
+    "file": {
+     "file": 0,
+     "pickup": 0,
+     "numpy_default": 8,
+     "shared1": 12,
+     "seed1": 14,
+     "null": 20
+    },
+    "pickup": {
+     "file": 0,
+     "pickup": 0,
+     "numpy_default": 8,
+     "shared1": 12,
+     "seed1": 14,
+     "null": 20
+    },
+    "numpy_default": {
+     "file": 8,
+     "pickup": 8,
+     "numpy_default": 0,
+     "shared1": 17,
+     "seed1": 21,
+     "null": 22
+    },
+    "shared1": {
+     "file": 12,
+     "pickup": 12,
+     "numpy_default": 17,
+     "shared1": 0,
+     "seed1": 19,
+     "null": 21
+    },
+    "seed1": {
+     "file": 14,
+     "pickup": 14,
+     "numpy_default": 21,
+     "shared1": 19,
+     "seed1": 0,
+     "null": 22
+    },
+    "null": {
+     "file": 20,
+     "pickup": 20,
+     "numpy_default": 22,
+     "shared1": 21,
+     "seed1": 22,
+     "null": 0
+    }
+   },
+   "file_vs_shared1": {
+    "entered": [
+     [
+      "tpep_pickup_datetime",
+      "trip_distance"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "total_amount"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "trip_distance"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "total_amount"
+     ],
+     [
+      "trip_distance",
+      "RatecodeID"
+     ],
+     [
+      "trip_distance",
+      "extra"
+     ],
+     [
+      "trip_distance",
+      "tip_amount"
+     ],
+     [
+      "trip_distance",
+      "tolls_amount"
+     ],
+     [
+      "PULocationID",
+      "fare_amount"
+     ],
+     [
+      "PULocationID",
+      "tip_amount"
+     ],
+     [
+      "DOLocationID",
+      "fare_amount"
+     ],
+     [
+      "payment_type",
+      "total_amount"
+     ]
+    ],
+    "left": [
+     [
+      "tpep_pickup_datetime",
+      "PULocationID"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "DOLocationID"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "fare_amount"
+     ],
+     [
+      "tpep_pickup_datetime",
+      "extra"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "PULocationID"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "DOLocationID"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "fare_amount"
+     ],
+     [
+      "tpep_dropoff_datetime",
+      "extra"
+     ],
+     [
+      "RatecodeID",
+      "DOLocationID"
+     ],
+     [
+      "store_and_fwd_flag",
+      "DOLocationID"
+     ],
+     [
+      "DOLocationID",
+      "mta_tax"
+     ],
+     [
+      "DOLocationID",
+      "improvement_surcharge"
+     ]
+    ]
+   },
+   "file_minus_shared_mean": {
+    "largest_drop": {
+     "groups": [
+      "tpep_dropoff_datetime",
+      "extra"
+     ],
+     "change": -11.394855047780798
+    },
+    "largest_rise": {
+     "groups": [
+      "tpep_pickup_datetime",
+      "trip_distance"
+     ],
+     "change": 2.777009088221595
+    }
+   },
+   "examples": {
+    "tpep_pickup_datetime,extra": {
+     "file": {
+      "score": 1.297085371232652,
+      "rank": 92,
+      "in_top30": false
+     },
+     "pickup": {
+      "score": 1.260924417936225,
+      "rank": 92,
+      "in_top30": false
+     },
+     "numpy_default": {
+      "score": 2.4638917092117674,
+      "rank": 94,
+      "in_top30": false
+     },
+     "null": {
+      "score": 2.135586426111002,
+      "rank": 31,
+      "in_top30": false
+     },
+     "shared": {
+      "arms": 19,
+      "score_mean": 12.691185125611609,
+      "score_min": 12.688766503567779,
+      "score_max": 12.694547326973261,
+      "rank_min": 11,
+      "rank_max": 12
+     },
+     "independent": {
+      "arms": 19,
+      "score_mean": 16.86326153719278,
+      "score_min": 16.860608864314912,
+      "score_max": 16.86690637112366,
+      "rank_min": 1,
+      "rank_max": 1
+     }
+    },
+    "tpep_pickup_datetime,trip_distance": {
+     "file": {
+      "score": 13.23269806758873,
+      "rank": 6,
+      "in_top30": true
+     },
+     "pickup": {
+      "score": 13.232875238002789,
+      "rank": 6,
+      "in_top30": true
+     },
+     "numpy_default": {
+      "score": 13.539748510310062,
+      "rank": 6,
+      "in_top30": true
+     },
+     "null": {
+      "score": 2.1314919321357255,
+      "rank": 77,
+      "in_top30": false
+     },
+     "shared": {
+      "arms": 19,
+      "score_mean": 10.455688979367135,
+      "score_min": 10.44944005221093,
+      "score_max": 10.460499581872696,
+      "rank_min": 61,
+      "rank_max": 61
+     },
+     "independent": {
+      "arms": 19,
+      "score_mean": 8.357177149852266,
+      "score_min": 8.355261708267449,
+      "score_max": 8.358625316206236,
+      "rank_min": 20,
+      "rank_max": 20
+     }
+    }
+   }
+  }
+ }
+}

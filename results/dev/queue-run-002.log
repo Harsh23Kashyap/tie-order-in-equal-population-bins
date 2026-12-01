@@ -1,0 +1,3 @@
+queued 2026-12-01T00:02:26+0530
+exit=143 at 2026-12-01T00:15:36+0530
+stopped by the stage 8 agent at 2026-12-01T00:15:38+0530 while still waiting for the heavy lock; run-002 never started

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Tie order in DIVAN's equal-population binning</title>
+  <meta name="description" content="An independent study of DIVAN's binning: does the order of tied rows change which column pairs its recommendation ranks first? Replay of saved results on NYC taxi trips.">
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark"><span class="bracket" aria-hidden="true"></span>Tie order study</p>
+    <nav aria-label="Sections">
+      <a href="#compare">Compare rules</a>
+      <a href="#paper">The paper</a>
+      <a href="#experiment">The experiment</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="lead" aria-labelledby="title">
+      <div class="lead-text">
+        <p class="kicker">An independent study of DIVAN, ADMS at VLDB 2025</p>
+        <h1 id="title">Tie order in DIVAN's equal-population binning</h1>
+        <p class="question" data-claim="C1"></p>
+        <div class="finding">
+          <p class="figure" aria-hidden="true"><span class="figure-n">12</span><span class="figure-of">of 30 groups differ</span></p>
+          <p class="finding-main" data-claim="C2"></p>
+          <p class="finding-control"><span class="tag">Control</span> <span data-claim="C3"></span></p>
+          <p class="finding-limit"><span class="tag">Limit</span> <span data-claim="C4"></span></p>
+        </div>
+        <p class="actions"><a class="button primary" href="#compare">Compare two tie rules</a><a class="button quiet" href="#experiment">How it was measured</a></p>
+      </div>
+
+      <figure class="example" aria-labelledby="example-title">
+        <h2 id="example-title" class="example-title">One saved group: (pickup time, extra)</h2>
+        <p class="example-note">Its rank among the 120 groups in April 2019 under three tie rules. The shaded band is the top 30, the groups the recommendation shows.</p>
+        <div class="strips-box strips-3" id="example-strips"></div>
+        <figcaption>
+          <p data-claim="C8"></p>
+          <p data-claim="C9"></p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="compare" class="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">Compare two tie rules</h2>
+        <p>A replay of saved results from the sealed run. Pick a month and two rules: the triangle marks which column pairs stay in the top 30, which enter and which leave. Select any group to see where it ranks under each rule, then download the comparison with its provenance.</p>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="error" hidden>
+        <p><strong>The saved results could not be loaded.</strong> The page reads one file, data.json, built from the validated results. It may be missing or damaged, or the connection dropped.</p>
+        <button id="retry" class="button" type="button">Retry</button>
+      </div>
+      <div id="app" class="app" hidden>
+        <div class="controls">
+          <fieldset class="segments" id="month-group"><legend>Month</legend></fieldset>
+          <fieldset class="segments rules" id="rule-a-group"><legend>Rule A, the reference</legend></fieldset>
+          <fieldset class="segments rules" id="rule-b-group"><legend>Rule B, compared with A</legend></fieldset>
+        </div>
+
+        <div class="board">
+          <div class="board-figure">
+            <div class="summary" id="summary" aria-live="polite"></div>
+            <div class="triangle-region">
+              <div id="triangle"></div>
+            </div>
+            <ul class="legend" aria-label="Legend">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="cell kept" x="2" y="2" width="12" height="12" rx="2"/></svg>In both top 30s</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="cell entered" x="2" y="2" width="12" height="12" rx="2"/><rect class="cell entered-ring" x="5" y="5" width="6" height="6" rx="1"/></svg>Entered under rule B</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="cell left" x="2.5" y="2.5" width="11" height="11" rx="2"/></svg>Left under rule B</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="cell none" x="2" y="2" width="12" height="12" rx="2"/></svg>In neither</li>
+              <li><span class="bracket" aria-hidden="true"></span>Heavy-tie column: one value on at least half the rows</li>
+            </ul>
+            <details class="table-alt">
+              <summary>The same groups as a table</summary>
+              <div class="table-scroll" role="region" aria-label="Table of groups" tabindex="0"><table id="group-table"></table></div>
+            </details>
+          </div>
+
+          <div class="board-side">
+            <div class="moves">
+              <div>
+                <h3 id="entered-title">Entered under rule B</h3>
+                <ul class="group-list" id="entered-list" aria-labelledby="entered-title"></ul>
+              </div>
+              <div>
+                <h3 id="left-title">Left under rule B</h3>
+                <ul class="group-list" id="left-list" aria-labelledby="left-title"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector" id="inspector">
+          <h3>Inspect one group</h3>
+          <div class="inspector-row">
+            <div class="inspect-main">
+              <label class="field" for="group-select">Group</label>
+              <select id="group-select"></select>
+              <p class="group-name" id="group-name"></p>
+              <p class="group-fields" id="group-fields"></p>
+              <div class="strips-box strips-5" id="group-strips"></div>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Top 30 membership by month" tabindex="0"><table class="membership" id="membership"></table></div>
+          </div>
+        </div>
+
+        <div class="playback">
+          <div class="playback-head">
+            <h3>Step through the rules</h3>
+            <p>Four comparisons in a fixed order, each rule against the next, for the month chosen above.</p>
+          </div>
+          <div class="playback-controls">
+            <button class="button icon" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>Play</span></button>
+            <button class="button icon" id="pause" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><span>Pause</span></button>
+            <button class="button icon" id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M3 20V4"/></svg><span>Previous</span></button>
+            <button class="button icon" id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v16"/><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg><span>Next</span></button>
+            <button class="button icon" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></button>
+            <p class="playstate" id="playstate" aria-live="polite">Not started</p>
+          </div>
+          <ol class="steps" id="steps"></ol>
+        </div>
+
+        <div class="export">
+          <button class="button primary" id="export" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download this comparison</span></button>
+          <p>A JSON file with both top 30 lists, the entered and left groups, the selected group, the claim ids, the hash of the month file and the hash of this page's data. <code>website/tools/check_export.py</code> in the source recomputes the lists from the month file and rejects any difference.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="disclosures" aria-label="Details">
+      <details id="paper">
+        <summary><h2>The paper: what DIVAN set out to do</h2></summary>
+        <div class="prose">
+          <p>DIVAN (Junyoung Kim, Madhulika Balakumar and Kenneth A. Ross, ADMS at VLDB 2025) is a system for looking at many columns of a table at once. It computes every count aggregate over three binned columns, draws images of two columns that show where rows are more or less common than expected, and ranks those images so an analyst sees the most patterned ones first. It computes the aggregates on processing-in-memory hardware (UPMEM) as well as on a CPU server, and most of its evaluation is about speed.</p>
+          <p data-claim="C38"></p>
+          <h3>Its method in plain terms</h3>
+          <ul>
+            <li>The binning sorts each column and cuts it into 128 bins that hold the same number of rows. A value that covers many rows fills several bins in a row, so a single tip amount can take up a whole block of bins.</li>
+            <li>An image of two columns counts, in each cell, the rows that fall in one pair of bins. A cell above the count expected for independent columns is drawn red, saturating at twice that count, and a cell below it is drawn blue.</li>
+            <li>The recommendation scores an image by its mean red. Images with the same two axis columns form a group, groups are ranked by their summed score, and the analyst sees the top groups first.</li>
+          </ul>
+          <figure class="schematic" aria-labelledby="schematic-caption">
+            <div id="schematic" class="schematic-box"></div>
+            <figcaption id="schematic-caption">Schematic of the binning rule. The tip column is cut into 128 bins of equal population, and the $0 tips fill the block at the left (40 bins in January 2019, C21). Inside that block every row has the same value, so the tie order decides which rows go into which bin: in file order each bin holds rows from a narrow stretch of time, in a random order each bin holds rows from the whole month. Only the 40 and the 128 are measured; the shading inside the block illustrates the rule.</figcaption>
+          </figure>
+          <h3>What we reproduced, and how close we came</h3>
+          <p data-claim="C31"></p>
+          <ul>
+            <li data-claim="C21"></li>
+            <li data-claim="C22"></li>
+            <li data-claim="C23"></li>
+            <li data-claim="C24"></li>
+            <li data-claim="C35"></li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="experiment">
+        <summary><h2>The extension experiment and its result</h2></summary>
+        <div class="prose">
+          <p class="summary-claim" data-claim="C39"></p>
+          <h3>Design, fixed before the evaluation months were opened</h3>
+          <p>The paper never says how its sort orders equal values, and a frequent value spreads over many bins, so the order decides which of its rows land in which bin. If the files arrive roughly in time order, file-order ties turn those bins into time windows. The protocol was sealed before any evaluation month was downloaded, with a target, a precision floor and a tie margin.</p>
+          <ul>
+            <li data-claim="C36"></li>
+            <li data-claim="C37"></li>
+          </ul>
+          <h3>Primary result</h3>
+          <ul>
+            <li data-claim="C5"></li>
+            <li data-claim="C6"></li>
+            <li data-claim="C7"></li>
+          </ul>
+          <h3>Which groups move</h3>
+          <ul>
+            <li data-claim="C11"></li>
+            <li data-claim="C10"></li>
+            <li data-claim="C17"></li>
+            <li data-claim="C18"></li>
+          </ul>
+          <h3>Secondary measures, descriptive</h3>
+          <ul>
+            <li data-claim="C12"></li>
+            <li data-claim="C13"></li>
+            <li data-claim="C14"></li>
+            <li data-claim="C19"></li>
+            <li data-claim="C20"></li>
+          </ul>
+          <h3>File order against time order</h3>
+          <ul>
+            <li data-claim="C15"></li>
+            <li class="limit-item"><span class="tag">Limit</span> <span data-claim="C30"></span></li>
+            <li data-claim="C16"></li>
+          </ul>
+          <h3>What failed before the seal</h3>
+          <ul>
+            <li data-claim="C25"></li>
+            <li data-claim="C26"></li>
+            <li data-claim="C27"></li>
+          </ul>
+          <h3>Validation and rerun</h3>
+          <ul>
+            <li data-claim="C28"></li>
+            <li class="limit-item"><span class="tag">Limit</span> <span data-claim="C34"></span></li>
+            <li data-claim="C29"></li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="application">
+        <summary><h2>What the application does</h2></summary>
+        <div class="prose">
+          <p>The comparator is a replay of saved outputs. It does not run DIVAN or any binning in the browser. For a month and two tie rules it reads the top 30 groups each rule produced in the sealed run, marks the groups that entered and left, and prints the count of changed groups from the claim that states it. Each group's place on the rank strips comes from the same month file, which the separate validation checked.</p>
+          <p>The two random rules are shown through one seed each. That stands for the whole family, because the 19 seeds of each random rule gave the same top 30 in every month, and the build stops if any seed disagrees.</p>
+          <p>The download is a JSON file. It names the month, both rules, both top 30 lists, the entered and left groups, the selected group, the claims it rests on, the sha256 of the month file and the hash of this page's data. The checker in the source recomputes both lists from the month file and fails on any difference.</p>
+        </div>
+      </details>
+
+      <details id="limits">
+        <summary><h2>Methods and limits</h2></summary>
+        <div class="prose">
+          <ul>
+            <li data-claim="C32"></li>
+            <li data-claim="C33"></li>
+            <li>Grouping: the 120 groups assume that (x, y) and (y, x) are one group, which the paper does not state.</li>
+            <li>Data terms: the TLC trip files state no license, so only derived counts, ranks and verdicts are published here.</li>
+            <li>Evidence labels follow the study's vocabulary: actual local execution, locally frozen, separately implemented local validation, clean rerun, authored diagnostic and unrun. Each claim's label is in the evidence list below.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="evidence">
+        <summary><h2>Evidence: every claim on this page</h2></summary>
+        <div class="prose">
+          <p>Each sentence above is a claim from the study's claims file, word for word. The list gives its id, its evidence label and the result files it points to.</p>
+          <ol class="evidence" id="evidence-list"><li>The list appears once the saved results load.</li></ol>
+        </div>
+      </details>
+
+      <details id="sources">
+        <summary><h2>Sources and licenses</h2></summary>
+        <div class="prose">
+          <ul>
+            <li>Paper: Junyoung Kim, Madhulika Balakumar and Kenneth A. Ross, "A Data Aggregation Visualization System supported by Processing-in-Memory", ADMS at VLDB 2025, <a href="https://arxiv.org/abs/2503.08463v1">the arXiv record, version 1</a>, CC BY 4.0. No code was released; this study reimplements the binning, pixel rule and score from the text.</li>
+            <li>Data: NYC Taxi and Limousine Commission yellow taxi trip records for January, April, July and October 2019, from the <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">TLC trip record page</a>, each file pinned by sha256. No license is stated, so the raw files are not redistributed.</li>
+            <li>Fonts: Archivo and Public Sans, SIL Open Font License 1.1, self-hosted from the Fontsource packages. The license texts ship unmodified in <code>fonts/</code>.</li>
+            <li>Icons: Lucide, ISC license.</li>
+            <li>Design review method: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+            <li>Code: see LICENSE and THIRD_PARTY_NOTICES.md in the source archive.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "A Data Aggregation Visualization System supported by Processing-in-Memory" (Kim, Balakumar and Ross, ADMS at VLDB 2025); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

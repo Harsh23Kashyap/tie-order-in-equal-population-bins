@@ -1,0 +1,60 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv built from environment/uv.lock with uv sync --frozen --no-build --no-cache (no uv cache), Python bytecode neither read nor written (PYTHONDONTWRITEBYTECODE=1 and an empty PYTHONPYCACHEPREFIX), network denied by sandbox-exec, empty environment (env -i)",
+ "environment_checks": {
+  "numpy-2.3.5.dist-info": "every installed library file has the same sha256",
+  "pyarrow-22.0.0.dist-info": "every installed library file has the same sha256"
+ },
+ "commands": [
+  "cd rerun/environment && UV_NO_CACHE=1 uv sync --frozen --no-build --no-cache --python /opt/homebrew/bin/python3.14",
+  "cd toolkit && python3 -m prt heavy -- <pkg>/rerun/run_month.sh <month>   (2019-04, 2019-07, 2019-10)",
+  "<pkg>/rerun/analyze.sh",
+  "curl -sS <pinned url> | shasum -a 256   (each month, nothing stored)",
+  "<pkg>/environment/.venv/bin/python -B <pkg>/rerun/compare_rerun.py"
+ ],
+ "compared": [
+  "<month>/images-<arm>.json/<row>/{agg,z,partition,x,y,score} for all 42 arms",
+  "<month>/month.json (every field: input hashes and row counts, dimensions, heavy-tie dimensions, arms, group_keys, group_scores, top30)",
+  "<month>/progress.jsonl (every field except t)",
+  "<month>/receipt/{returncode,timed_out,stdout,stderr,input_sha256}",
+  "analysis.json (every field)",
+  "numpy and pyarrow installed file hashes",
+  "source re-download sha256 against the pins"
+ ],
+ "excluded_fields": [
+  "progress.jsonl t (timings)",
+  "receipt seconds",
+  "receipt cmd, cwd and env_names (paths of the fresh venv)",
+  "bin/f2py and bin/numpy-config launchers (their shebang names the venv path)"
+ ],
+ "tolerances": {
+  "image and group scores, margins, p": "1e-12 absolute",
+  "everything else": "exact"
+ },
+ "max_abs_float_difference": 0.0,
+ "source_rehash": {
+  "2019-04": "0903fb6c20ef49f1bc1238ac5e7ea00d963477b14cf62f2440c090ac920d8013",
+  "2019-07": "f4136f0df68a90415ca42c48956db12d82b957f0a941145c2bf7346053a564e4",
+  "2019-10": "7a29ec212d73381398ef94d1ad3ba3963d157e57d2373dad0345981223c248fd"
+ },
+ "notes": {
+  "2019-04: byte-identical result files (of 43)": 43,
+  "2019-04: receipt seconds, first and rerun": [
+   1868.136,
+   1185.711
+  ],
+  "2019-07: byte-identical result files (of 43)": 43,
+  "2019-07: receipt seconds, first and rerun": [
+   1264.642,
+   1064.658
+  ],
+  "2019-10: byte-identical result files (of 43)": 43,
+  "2019-10: receipt seconds, first and rerun": [
+   1311.641,
+   1223.14
+  ],
+  "analysis.json byte-identical": true
+ },
+ "matched": true,
+ "differences": []
+}

@@ -1,0 +1,101 @@
+ok   pins cover exactly the three cohort months  [2019-04, 2019-07, 2019-10]
+ok   split: development month is not an evaluation input and has no run directory
+ok   run directory holds the three months and analysis.json only  [2019-04, 2019-07, 2019-10, analysis.json]
+ok   seal: every sealed file still has its sealed sha256
+ok   2019-04: run directory present
+ok   2019-04: pin has a sha256 and no failure mark  [0903fb6c20ef49f1bc1238ac5e7ea00d963477b14cf62f2440c090ac920d8013]
+ok   2019-04: parquet on disk matches its pin  [0903fb6c20ef49f1bc1238ac5e7ea00d963477b14cf62f2440c090ac920d8013]
+ok   2019-04: month.json names the month and the pinned input
+ok   2019-04: files are month.json, progress.jsonl and one image file per arm  [44 files]
+ok   2019-04: arms, families, dimensions and group keys as in PROTOCOL.md
+ok   2019-04: receipt exit 0, empty stdout and stderr, same month and output directory  [1868.136 s]
+ok   2019-04: receipt input hash equals the pin
+ok   2019-04: parquet-derived reference present
+ok   2019-04: reference read the pinned parquet
+ok   2019-04: rows in file and rows kept recomputed from the parquet  [7433493 of 7475949 kept]
+ok   2019-04: heavy-tie dimensions recomputed (top value share at least 0.5)  [7 of 16]
+ok   2019-04: progress log loaded the kept rows, scored every arm once in order, then finished  [42 arms]
+ok   2019-04: every arm has 6,720 distinct images (560 aggregates x 3 z choices x 4 partitions), scores in [0, 1], 120 groups of 56
+ok   2019-04: stored group scores equal the sums of image scores (tolerance 1e-09)
+ok   2019-04: stored top 30 lists equal the recomputed top 30, written in group-key order
+ok   2019-04: no exact score tie at the top 30 boundary in any arm  [smallest gap 5.98e-05]
+ok   2019-04: each dimension appears in 15 groups
+ok   2019-04: groups with a heavy-tie dimension = 120 - C(9, 2)  [84 of 120]
+ok   2019-04: 'file' image scores equal the parquet recomputation (tolerance 1e-12)  [6720 images, largest difference 0]
+ok   2019-04: 'pickup' image scores equal the parquet recomputation (tolerance 1e-12)  [480 images, largest difference 0]
+ok   2019-04: 'numpy_default' image scores equal the parquet recomputation (tolerance 1e-12)  [480 images, largest difference 0]
+ok   2019-04: seeded reading 'shared1|position_in_permutation' (informational)  [480 images, largest difference 0 (matches)]
+ok   2019-04: seeded reading 'seed1|position_in_permutation' (informational)  [480 images, largest difference 0 (matches)]
+ok   2019-04: seeded reading 'null|position_in_permutation' (informational)  [480 images, largest difference 0 (matches)]
+ok   2019-04: seeded reading 'shared1|permutation_as_key' (informational)  [480 images, largest difference 0.000976 (does not match)]
+ok   2019-04: seeded reading 'seed1|permutation_as_key' (informational)  [480 images, largest difference 0.000997 (does not match)]
+ok   2019-04: seeded reading 'null|permutation_as_key' (informational)  [480 images, largest difference 0.000958 (does not match)]
+ok   2019-04: analysis.json input hash and rows kept
+ok   2019-04: every analysis.json statistic equals the recomputation
+ok   2019-07: run directory present
+ok   2019-07: pin has a sha256 and no failure mark  [f4136f0df68a90415ca42c48956db12d82b957f0a941145c2bf7346053a564e4]
+ok   2019-07: parquet on disk matches its pin  [f4136f0df68a90415ca42c48956db12d82b957f0a941145c2bf7346053a564e4]
+ok   2019-07: month.json names the month and the pinned input
+ok   2019-07: files are month.json, progress.jsonl and one image file per arm  [44 files]
+ok   2019-07: arms, families, dimensions and group keys as in PROTOCOL.md
+ok   2019-07: receipt exit 0, empty stdout and stderr, same month and output directory  [1264.642 s]
+ok   2019-07: receipt input hash equals the pin
+ok   2019-07: parquet-derived reference present
+ok   2019-07: reference read the pinned parquet
+ok   2019-07: rows in file and rows kept recomputed from the parquet  [6276460 of 6310419 kept]
+ok   2019-07: heavy-tie dimensions recomputed (top value share at least 0.5)  [7 of 16]
+ok   2019-07: progress log loaded the kept rows, scored every arm once in order, then finished  [42 arms]
+ok   2019-07: every arm has 6,720 distinct images (560 aggregates x 3 z choices x 4 partitions), scores in [0, 1], 120 groups of 56
+ok   2019-07: stored group scores equal the sums of image scores (tolerance 1e-09)
+ok   2019-07: stored top 30 lists equal the recomputed top 30, written in group-key order
+ok   2019-07: no exact score tie at the top 30 boundary in any arm  [smallest gap 1.15e-06]
+ok   2019-07: each dimension appears in 15 groups
+ok   2019-07: groups with a heavy-tie dimension = 120 - C(9, 2)  [84 of 120]
+ok   2019-07: 'file' image scores equal the parquet recomputation (tolerance 1e-12)  [6720 images, largest difference 0]
+ok   2019-07: 'pickup' image scores equal the parquet recomputation (tolerance 1e-12)  [480 images, largest difference 0]
+ok   2019-07: 'numpy_default' image scores equal the parquet recomputation (tolerance 1e-12)  [480 images, largest difference 0]
+ok   2019-07: analysis.json input hash and rows kept
+ok   2019-07: every analysis.json statistic equals the recomputation
+ok   2019-10: run directory present
+ok   2019-10: pin has a sha256 and no failure mark  [7a29ec212d73381398ef94d1ad3ba3963d157e57d2373dad0345981223c248fd]
+ok   2019-10: parquet on disk matches its pin  [7a29ec212d73381398ef94d1ad3ba3963d157e57d2373dad0345981223c248fd]
+ok   2019-10: month.json names the month and the pinned input
+ok   2019-10: files are month.json, progress.jsonl and one image file per arm  [44 files]
+ok   2019-10: arms, families, dimensions and group keys as in PROTOCOL.md
+ok   2019-10: receipt exit 0, empty stdout and stderr, same month and output directory  [1311.641 s]
+ok   2019-10: receipt input hash equals the pin
+ok   2019-10: parquet-derived reference present
+ok   2019-10: reference read the pinned parquet
+ok   2019-10: rows in file and rows kept recomputed from the parquet  [7167168 of 7213891 kept]
+ok   2019-10: heavy-tie dimensions recomputed (top value share at least 0.5)  [7 of 16]
+ok   2019-10: progress log loaded the kept rows, scored every arm once in order, then finished  [42 arms]
+ok   2019-10: every arm has 6,720 distinct images (560 aggregates x 3 z choices x 4 partitions), scores in [0, 1], 120 groups of 56
+ok   2019-10: stored group scores equal the sums of image scores (tolerance 1e-09)
+ok   2019-10: stored top 30 lists equal the recomputed top 30, written in group-key order
+ok   2019-10: no exact score tie at the top 30 boundary in any arm  [smallest gap 2.49e-05]
+ok   2019-10: each dimension appears in 15 groups
+ok   2019-10: groups with a heavy-tie dimension = 120 - C(9, 2)  [84 of 120]
+ok   2019-10: 'file' image scores equal the parquet recomputation (tolerance 1e-12)  [6720 images, largest difference 0]
+ok   2019-10: 'pickup' image scores equal the parquet recomputation (tolerance 1e-12)  [480 images, largest difference 0]
+ok   2019-10: 'numpy_default' image scores equal the parquet recomputation (tolerance 1e-12)  [480 images, largest difference 0]
+ok   2019-10: analysis.json input hash and rows kept
+ok   2019-10: every analysis.json statistic equals the recomputation
+ok   overall verdict, month verdicts and missing months equal analysis.json  [recomputed supported, months ['effect', 'effect', 'effect']]
+ok   authored diagnostic file-vs-pickup.json: every count and gap equals the recomputation
+ok   dev run-002: power.json and receipt hashes equal those recorded in results/dev/CHECK.md
+ok   dev run-002: development parquet matches environment/inputs.json and power.json  [7667945 rows kept]
+ok   dev run-002: heavy-tie dimensions recomputed from the parquet  [8 of 16]
+ok   dev run-002: image files, group scores and top 30 lists consistent
+ok   dev run-002: P1 to P4, seed noise, null maximum and null mean equal power.json  [P1 119, P2 0, P3 {'seed1': 91, 'seed2': 91, 'seed mean': 91}, P4 (16, 16)]
+ok   dev run-002: P1, P2 and P3 criteria hold (at least 30, at most 2, at least 1 under every reading)
+rejected reorder: file-arm top 30 list of 2019-04 written in reverse order  ['2019-04: stored top 30 lists equal the recomputed top 30, written in group-key order']
+rejected reorder: file-arm top 30 of 2019-07 taken from the wrong end of the ranking  ['2019-07: stored top 30 lists equal the recomputed top 30, written in group-key order']
+rejected score change: highest and lowest file-arm group scores of 2019-07 swapped  ['2019-07: stored group scores equal the sums of image scores (tolerance 1e-09)']
+rejected score change: one file-arm image score of 2019-10 raised by 0.01  ['2019-10: stored group scores equal the sums of image scores (tolerance 1e-09)', "2019-10: 'file' image scores equal the parquet recomputation (tolerance 1e-12)"]
+rejected membership change: the 56 images of group (2, 9) dropped from the 2019-04 file arm  ['2019-04: every arm has 6,720 distinct images (560 aggregates x 3 z choices x 4 partitions), scores in [0, 1], 120 groups of 56', 'overall verdict, month verdicts and missing months equal analysis.json', 'authored diagnostic file-vs-pickup.json: every count and gap equals the recomputation']
+rejected membership change: one 2019-10 file-arm top 30 member replaced by the 31st group  ['2019-10: stored top 30 lists equal the recomputed top 30, written in group-key order']
+rejected label flip: 2019-10 file arm and shared seed 7 exchanged in every file  ["2019-10: 'file' image scores equal the parquet recomputation (tolerance 1e-12)", '2019-10: every analysis.json statistic equals the recomputation', 'overall verdict, month verdicts and missing months equal analysis.json', 'authored diagnostic file-vs-pickup.json: every count and gap equals the recomputation']
+rejected label flip, forged: the same exchange with analysis.json and the diagnostic rewritten to agree  ["2019-10: 'file' image scores equal the parquet recomputation (tolerance 1e-12)"]
+rejected claim change: 2019-04 D_file in analysis.json raised by 1  ['2019-04: every analysis.json statistic equals the recomputation']
+rejected hash change: one digit of the 2019-07 input pin altered  ['2019-07: parquet on disk matches its pin', '2019-07: month.json names the month and the pinned input', '2019-07: receipt input hash equals the pin', '2019-07: reference read the pinned parquet', '2019-07: analysis.json input hash and rows kept']
+passed {'2019-04': 12, '2019-07': 12, '2019-10': 12} supported

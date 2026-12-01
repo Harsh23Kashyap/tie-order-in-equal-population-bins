@@ -1,0 +1,6 @@
+# Numbers that are structure, not results. Every result number on the page is a claims.json display value.
+# The paper's venue year, printed in the citation and the footer.
+2025
+# License version numbers in the sources list (CC BY 4.0, SIL Open Font License 1.1).
+4.0
+1.1

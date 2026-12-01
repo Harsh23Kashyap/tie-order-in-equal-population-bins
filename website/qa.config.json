@@ -1,0 +1,27 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "loadingSelector": "#status[aria-busy='true']",
+  "storageKeys": ["tie-order-study-prefs"],
+  "colorSchemes": ["light", "dark"],
+  "expand": ["details"],
+  "steps": [
+    {"name": "month July", "actions": [{"click": "input[name='month'][value='2019-07']"}], "expect": [{"text": ["#summary .count", "^12 of 30"]}]},
+    {"name": "rule B numpy default", "actions": [{"click": "input[name='rule-b'][value='numpy_default']"}], "expect": [{"text": ["#summary .count", "^15 of 30"]}]},
+    {"name": "rule A file order", "actions": [{"click": "input[name='rule-a'][value='file']"}], "expect": [{"text": ["#summary .count", "^9 of 30"]}]},
+    {"name": "disabled twin in rule B", "actions": [], "expect": [{"count": ["input[name='rule-b']:disabled", 1]}]},
+    {"name": "group from the select", "actions": [{"select": ["#group-select", "9"]}], "expect": [{"text": ["#group-name", "pickup time, extra"]}, {"count": ["#membership tbody tr", 5]}]},
+    {"name": "group from the entered list", "actions": [{"click": "#entered-list li:first-child button"}], "expect": [{"text": ["#group-name", "\\("]}, {"count": ["#entered-list button[aria-pressed='true']", 1]}]},
+    {"name": "group from a triangle cell", "actions": [{"click": "#triangle g[data-g='0']"}], "expect": [{"text": ["#group-name", "pickup time, dropoff time"]}]},
+    {"name": "step forward", "actions": [{"click": "#next"}], "expect": [{"text": ["#playstate", "step one of four"]}, {"text": ["#summary .count", "^0 of 30"]}]},
+    {"name": "step list button", "actions": [{"click": "#steps li:nth-child(4) button"}], "expect": [{"text": ["#playstate", "step four of four"]}, {"text": ["#summary .count", "^20 of 30"]}]},
+    {"name": "reset", "actions": [{"click": "#reset"}], "expect": [{"text": ["#playstate", "Not started"]}, {"text": ["#summary .count", "^12 of 30"]}]},
+    {"name": "open the paper", "actions": [{"click": "#paper > summary"}], "expect": [{"visible": "#schematic svg"}]},
+    {"name": "open the evidence", "actions": [{"click": "#evidence > summary"}], "expect": [{"visible": "#claim-C2"}, {"count": ["#evidence-list li", 39]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#next"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "Paused"]}]},
+  "export": {"before": [{"click": "input[name='month'][value='2019-10']"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 10
+}

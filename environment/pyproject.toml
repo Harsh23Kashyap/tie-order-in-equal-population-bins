@@ -1,0 +1,13 @@
+[project]
+name = "tie-order-study"
+version = "0.1.0"
+description = "Reimplementation of DIVAN equal-population binning, pixel rule and image ranking, used to study tie order"
+requires-python = "==3.14.*"
+dependencies = [
+    "numpy==2.3.5",
+    "pyarrow==22.0.0",
+    "pytest==9.0.1",
+]
+
+[tool.uv]
+package = false
