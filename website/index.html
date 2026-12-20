@@ -9,8 +9,6 @@
   <meta name="description" content="An independent study of DIVAN's binning: does the order of tied rows change which column pairs its recommendation ranks first? Replay of saved results on NYC taxi trips.">
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/mobile-case-access.css">
-<script defer src="/mobile-case-access.js" data-case-href="#compare" data-case-label="Compare two tie rules"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,15 +26,16 @@
     <section class="lead" aria-labelledby="title">
       <div class="lead-text">
         <p class="kicker">An independent study of DIVAN, ADMS at VLDB 2025</p>
-        <h1 id="title">Tie order in DIVAN's equal-population binning</h1>
-        <p class="question" data-claim="C1"></p>
+        <h1 id="title">Can tied rows change the top 30?</h1>
+        <details id="research-question" class="opening-detail"><summary>The question behind the comparison</summary><p>Tie order in DIVAN's equal-population binning</p><p class="question" data-claim="C1"></p></details>
         <div class="finding">
           <p class="figure" aria-hidden="true"><span class="figure-n">12</span><span class="figure-of">of 30 groups differ</span></p>
           <p class="finding-main" data-claim="C2"></p>
+          <p class="actions"><a class="button primary" id="open-comparison" href="#compare">Compare two tie rules</a><a class="button quiet" href="#experiment">How it was measured</a></p>
           <p class="finding-control"><span class="tag">Control</span> <span data-claim="C3"></span></p>
           <p class="finding-limit"><span class="tag">Limit</span> <span data-claim="C4"></span></p>
         </div>
-        <p class="actions"><a class="button primary" href="#compare">Compare two tie rules</a><a class="button quiet" href="#experiment">How it was measured</a></p>
+        
       </div>
 
       <figure class="example" aria-labelledby="example-title">
@@ -50,10 +49,10 @@
       </figure>
     </section>
 
-    <section id="compare" class="compare" aria-labelledby="compare-title">
+    <section id="compare" tabindex="-1" class="compare" aria-labelledby="compare-title">
       <div class="section-head">
         <h2 id="compare-title">Compare two tie rules</h2>
-        <p>A replay of saved results from the sealed run. Pick a month and two rules: the triangle marks which column pairs stay in the top 30, which enter and which leave. Select any group to see where it ranks under each rule, then download the comparison with its provenance.</p>
+        <p>Pick a month and two tie rules. Inspect the column pairs that enter or leave the top 30, then download the saved comparison.</p><details id="comparison-guide" class="opening-detail"><summary>How to read this comparison</summary><p>A replay of saved results from the sealed run. Pick a month and two rules: the triangle marks which column pairs stay in the top 30, which enter and which leave. Select any group to see where it ranks under each rule, then download the comparison with its provenance.</p></details>
       </div>
       <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" class="error" hidden>
@@ -268,5 +267,5 @@
     <p>An independent study of "A Data Aggregation Visualization System supported by Processing-in-Memory" (Kim, Balakumar and Ross, ADMS at VLDB 2025); not affiliated with or endorsed by its authors.</p>
   </footer>
   <script type="module" src="/src/main.ts"></script>
-</body>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/tie-order-in-equal-population-bins">Source and supplied research evidence</a></p></body>
 </html>

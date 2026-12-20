@@ -7,13 +7,11 @@
   <meta name="color-scheme" content="light dark">
   <title>Tie order in DIVAN's equal-population binning</title>
   <meta name="description" content="An independent study of DIVAN's binning: does the order of tied rows change which column pairs its recommendation ranks first? Replay of saved results on NYC taxi trips.">
-  <link rel="preload" href="/tie-order-in-equal-population-bins/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/tie-order-in-equal-population-bins/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/tie-order-in-equal-population-bins/assets/main-Bnt38nGS.js"></script>
-  <link rel="modulepreload" crossorigin href="/tie-order-in-equal-population-bins/assets/style-BESDKJhs.js">
-  <link rel="stylesheet" crossorigin href="/tie-order-in-equal-population-bins/assets/style-BU4Vmt6z.css">
-<link rel="stylesheet" href="/tie-order-in-equal-population-bins/mobile-case-access.css">
-<script defer src="/tie-order-in-equal-population-bins/mobile-case-access.js" data-case-href="#compare" data-case-label="Compare two tie rules"></script>
+  <link rel="preload" href="./fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/main-CexIpPyM.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/style-CwJrskem.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-D5yr0Hn8.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,15 +29,16 @@
     <section class="lead" aria-labelledby="title">
       <div class="lead-text">
         <p class="kicker">An independent study of DIVAN, ADMS at VLDB 2025</p>
-        <h1 id="title">Tie order in DIVAN's equal-population binning</h1>
-        <p class="question" data-claim="C1">When DIVAN spreads one frequent value over several equal-population bins, does the order of the tied rows change which groups its recommendation ranks first?</p>
+        <h1 id="title">Can tied rows change the top 30?</h1>
+        <details id="research-question" class="opening-detail"><summary>The question behind the comparison</summary><p>Tie order in DIVAN's equal-population binning</p><p class="question" data-claim="C1">When DIVAN spreads one frequent value over several equal-population bins, does the order of the tied rows change which groups its recommendation ranks first?</p></details>
         <div class="finding">
           <p class="figure" aria-hidden="true"><span class="figure-n">12</span><span class="figure-of">of 30 groups differ</span></p>
           <p class="finding-main" data-claim="C2">With ties kept in file order, 12 of the 30 top-ranked groups differed from the top 30 under random tie orders shared by every column, in each of April, July and October 2019.</p>
+          <p class="actions"><a class="button primary" id="open-comparison" href="#compare">Compare two tie rules</a><a class="button quiet" href="#experiment">How it was measured</a></p>
           <p class="finding-control"><span class="tag">Control</span> <span data-claim="C3">In the control, all 171 pairs of the 19 shared random tie orders gave the same top 30 in every month, with a largest difference of 0 groups.</span></p>
           <p class="finding-limit"><span class="tag">Limit</span> <span data-claim="C4">File order ranked first of the 20 tie orders compared in each month, which gives p = 0.05, the smallest value a rank test with 19 seeds can return.</span></p>
         </div>
-        <p class="actions"><a class="button primary" href="#compare">Compare two tie rules</a><a class="button quiet" href="#experiment">How it was measured</a></p>
+        
       </div>
 
       <figure class="example" aria-labelledby="example-title">
@@ -53,10 +52,10 @@
       </figure>
     </section>
 
-    <section id="compare" class="compare" aria-labelledby="compare-title">
+    <section id="compare" tabindex="-1" class="compare" aria-labelledby="compare-title">
       <div class="section-head">
         <h2 id="compare-title">Compare two tie rules</h2>
-        <p>A replay of saved results from the sealed run. Pick a month and two rules: the triangle marks which column pairs stay in the top 30, which enter and which leave. Select any group to see where it ranks under each rule, then download the comparison with its provenance.</p>
+        <p>Pick a month and two tie rules. Inspect the column pairs that enter or leave the top 30, then download the saved comparison.</p><details id="comparison-guide" class="opening-detail"><summary>How to read this comparison</summary><p>A replay of saved results from the sealed run. Pick a month and two rules: the triangle marks which column pairs stay in the top 30, which enter and which leave. Select any group to see where it ranks under each rule, then download the comparison with its provenance.</p></details>
       </div>
       <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" class="error" hidden>

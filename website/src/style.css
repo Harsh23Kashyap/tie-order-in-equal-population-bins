@@ -413,3 +413,9 @@ h1 { overflow-wrap: anywhere; }
   body { background: #ffffff; color: #141a26; }
   .disclosures > details > summary::before { display: none; }
 }
+
+/* Optional context stays beside the question and comparison it explains. */
+.opening-detail { border-top: 1px solid var(--hairline); padding-top: 8px; }
+.opening-detail > summary { cursor: pointer; color: var(--text-2); min-height: 44px; display: list-item; padding: 8px 0; }
+.opening-detail > p { margin: 12px 0; }
+#compare { scroll-margin-top: 24px; }
