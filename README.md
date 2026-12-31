@@ -1,5 +1,7 @@
 # Tie order inside equal-population bins: a study of DIVAN's recommendation
 
+[Study website](https://harsh23kashyap.github.io/tie-order-in-equal-population-bins/)
+
 An independent reimplementation and extension of "A Data Aggregation Visualization System supported by Processing-in-Memory" (DIVAN) by Junyoung Kim, Madhulika Balakumar and Kenneth A. Ross (ADMS at VLDB 2025, arXiv 2503.08463v1), with a static site that replays the saved results.
 
 DIVAN cuts every column into 128 bins of equal population, so a value that covers many rows fills several bins, and the order of the tied rows decides which of them land in which bin. A group is the 56 images that share two axis columns; the Section 6 recommendation ranks the 120 groups by summed image score and shows the top 30.
