@@ -1,0 +1,6 @@
+@media (max-width: 35rem) {
+  #inspector {
+    overflow: clip;
+    overflow-clip-margin: 6px;
+  }
+}

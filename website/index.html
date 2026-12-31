@@ -10,6 +10,7 @@
   <meta name="description" content="An independent study of DIVAN's binning: does the order of tied rows change which column pairs its recommendation ranks first? Replay of saved results on NYC taxi trips.">
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="%BASE_URL%narrow-layout.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +54,7 @@
     <section id="compare" tabindex="-1" class="compare" aria-labelledby="compare-title">
       <div class="section-head">
         <h2 id="compare-title">Compare two tie rules</h2>
-        <p>Pick a month and two tie rules. Inspect the column pairs that enter or leave the top 30, then download the saved comparison.</p><details id="comparison-guide" class="opening-detail"><summary>How to read this comparison</summary><p>A replay of saved results from the sealed run. Pick a month and two rules: the triangle marks which column pairs stay in the top 30, which enter and which leave. Select any group to see where it ranks under each rule, then download the comparison with its provenance.</p></details>
+        <p>Pick a month and two tie rules to see which column pairs move into or out of the top 30.</p><details id="comparison-guide" class="opening-detail"><summary>How to read this comparison</summary><p>A replay of saved results from the sealed run. Pick a month and two rules: the triangle marks which column pairs stay in the top 30, which enter and which leave. Select any group to see where it ranks under each rule, then download the comparison with its provenance.</p></details>
       </div>
       <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" class="error" hidden>
